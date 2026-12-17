@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from .data import CATEGORIES, POSTS
 
 def index(request):
     context={
@@ -22,4 +23,11 @@ def about(request):
     }
     return render(request, "blog/about.html", context)
 
-# Create your views here.
+def post_list(request):
+    published_posts = [post for post in POSTS if post["is_published"]]
+    context={
+        "title": "Публикации",
+        "categories": CATEGORIES,
+        "posts": published_posts,
+    }
+    return render(request, "blog/post_list.html", context)
