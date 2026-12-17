@@ -4,11 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Indext</title>
+    <title>{{ title }}</title>
     <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
 </head>
 <body>
+    <main class="container">
+        <nav class="nav">
+            <div class="nav__links">
+            <a href="{% url "home" %}">Главная</a>
+            <a href="{% url "post_list" %}">Публикации</a>
+            <a href="{% url "about" %}">О проекте</a>        
+            </div>
+        </nav>
 
+<section class="hero">
 <h1>Название блога: {{ title }}</h1>
 <p>Описание: {{ description }}</p>
 
@@ -16,5 +25,7 @@
 <p> Имя: {{ author.name }}</p>
 <p>Роль: {{author.role}}</p>
 
+    </section>
+    </main>
 </body>
 </html>

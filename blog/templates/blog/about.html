@@ -4,11 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About</title>
+    <title>{{ title }}</title>
     <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
 </head>
 <body>
+    <main class="container">
+        <nav class="nav">
+            <div class="nav__links">
+            <a href="{% url "home" %}">Главная</a>
+            <a href="{% url "post_list" %}">Публикации</a>
+            <a href="{% url "about" %}">О проекте</a>        
+            </div>
+        </nav>
 
+    <section class="card">
 <h1>Название проекта {{ title }}</h1>
 <p>Автор: {{ author_name }}</p>
 
@@ -16,5 +25,14 @@
 <p>Главная цель: {{ project_goals.first }}</p>
 <p>Текущая цель: {{ project_goals.second }}</p>
 
+{% if for_if == "draft" %}
+    <span class="badge badge--closed">Драфт</span>
+{% elif for_if == "beta" %}
+    <span class="badge badge--mid">Бета</span>
+{% else %}
+    <span class="badge badge--open">Открыто</span>
+{% endif %}
+    </section>
+    </main>
 </body>
 </html>
