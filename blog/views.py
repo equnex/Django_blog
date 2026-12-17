@@ -20,6 +20,7 @@ def about(request):
             "first": "стать 'PYTHON BOSS'",
             "second": "обучиться Django"
         },
+        "for_if": "open"
     }
     return render(request, "blog/about.html", context)
 

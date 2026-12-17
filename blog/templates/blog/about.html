@@ -1,6 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
+</head>
+<body>
+
 <h1>Название проекта {{ title }}</h1>
 <p>Автор: {{ author_name }}</p>
 
 <h2>Цели проекта</h2>
 <p>Главная цель: {{ project_goals.first }}</p>
 <p>Текущая цель: {{ project_goals.second }}</p>
+
+</body>
+</html>
